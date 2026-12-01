@@ -12,12 +12,9 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: 'go.mod'
-      - name: Build Frontend
-        run: |
-          cd web
-          npm ci
-          npm run build
-      - name: Build ARMv7 Binary
+      - name: Build UI and Prepare Assets
+        run: make build
+      - name: Cross-Compile ARMv7 Binary
         run: |
           CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -o leafwiki-armv7 ./cmd/leafwiki
       - uses: actions/upload-artifact@v4
