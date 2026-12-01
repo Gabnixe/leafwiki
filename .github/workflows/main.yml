@@ -13,20 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.tag }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
       - uses: actions/setup-go@v5
         with:
           go-version-file: 'go.mod'
-      - name: Build UI and Prepare Assets
-        run: make build
-      - name: Cross-Compile ARMv7 Binary
+      - name: Build ARMv7 Binary with Embedded UI
         run: |
-          CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -o leafwiki-armv7 ./cmd/leafwiki
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 make build
       - uses: actions/upload-artifact@v4
         with:
           name: leafwiki-armv7
-          path: leafwiki-armv7
+          path: leafwiki
