@@ -1,5 +1,9 @@
 name: Build ARMv7
-on: workflow_dispatch
+  inputs:
+    tag:
+      description: 'Tag to deploy'
+      required: true
+      type: string
 
 jobs:
   build:
